@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Let's Architect Your Secure Future | SecureFlow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">
+          <span class="icon-shield">◆</span>
+        </div>
+        SecureFlow <span>AI</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="services.html">Services <span class="icon-chevron">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="services.html#security">Security Services</a>
+            <a href="services.html#automation">AI Automation</a>
+            <a href="services.html#compliance">Compliance</a>
+          </div>
+        </li>
+        <li><a href="automation.html">AI Automation</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="roi-calculator.html" class="btn btn-secondary">ROI Calculator</a>
+        <a href="contact.html" class="btn btn-primary">Request Consultation</a>
+      </div>
+      
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <span class="icon-menu">☰</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()">
+      <span class="icon-close">×</span>
+    </button>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li class="mobile-dropdown">
+        <a href="services.html" onclick="event.preventDefault(); toggleMobileDropdown(this)">Services <span class="icon-chevron">▼</span></a>
+        <div class="mobile-dropdown-menu">
+          <a href="services.html#security">Security Services</a>
+          <a href="services.html#automation">AI Automation</a>
+          <a href="services.html#compliance">Compliance</a>
+        </div>
+      </li>
+      <li><a href="automation.html">AI Automation</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <a href="roi-calculator.html" class="btn btn-secondary">ROI Calculator</a>
+      <a href="contact.html" class="btn btn-primary">Request Consultation</a>
+    </div>
+  </div>
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-header">
+      <div class="contact-tag">Contact Us</div>
+      <h1>Let's Architect Your<br><span class="highlight" style="color: var(--primary);">Secure Future.</span></h1>
+      <p>Choose your preferred method of engagement. Our specialists are ready to discuss complex infrastructure challenges or rapid AI implementation.</p>
+    </div>
+    
+    <div class="contact-grid">
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h2>Consultation Brief</h2>
+        <p>Fill out the details below and an analyst will contact you within 4 business hours.</p>
+        
+        <form id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" placeholder="John Doe" required>
+            </div>
+            <div class="form-group">
+              <label>Company Name</label>
+              <input type="text" placeholder="Acme Cyber Corp" required>
+            </div>
+            <div class="form-group">
+              <label>Work Email</label>
+              <input type="email" placeholder="j.doe@acme.com" required>
+            </div>
+            <div class="form-group">
+              <label>Your Role</label>
+              <input type="text" placeholder="CTO / Security Director">
+            </div>
+          </div>
+          
+          <div class="form-group full-width">
+            <label>Estimated Annual Budget</label>
+            <div class="budget-options">
+              <div class="budget-option" onclick="selectBudget(this)">&lt;$50k</div>
+              <div class="budget-option active" onclick="selectBudget(this)">$50k - $250k</div>
+              <div class="budget-option" onclick="selectBudget(this)">$250k+</div>
+            </div>
+          </div>
+          
+          <div class="form-group full-width">
+            <label>Project Summary & Technical Requirements</label>
+            <textarea placeholder="Describe your current infrastructure, specific pain points (e.g. SOC 2 compliance, AI automation needs), and desired outcomes..."></textarea>
+          </div>
+          
+          <div class="form-group full-width">
+            <label class="checkbox-wrapper">
+              <input type="checkbox" required>
+              <span>I consent to SecureFlow AI processing my data for the purpose of this consultation. My information will be handled according to the <a href="#">Privacy Policy</a>.</span>
+            </label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full">Submit Request</button>
+        </form>
+      </div>
+      
+      <!-- Calendar -->
+      <div class="contact-calendar-card">
+        <div class="calendar-header">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face" alt="Marcus Chen" class="calendar-avatar">
+          <div class="calendar-header-info">
+            <h4>Marcus Chen</h4>
+            <p>Lead Security Strategist</p>
+          </div>
+          <div class="calendar-status"></div>
+        </div>
+        
+        <div class="calendar-body">
+          <div class="session-type">
+            <div class="session-type-info">
+              <span class="icon-check">✓</span>
+              Discovery Session
+            </div>
+            <div class="session-duration">
+              <span class="icon-clock">◷</span>
+              45 Min
+            </div>
+          </div>
+          
+          <div class="calendar-month">
+            <h5>November 2024</h5>
+            <div class="calendar-nav">
+              <button><span class="icon-prev">←</span></button>
+              <button><span class="icon-next">→</span></button>
+            </div>
+          </div>
+          
+          <div class="calendar-grid">
+            <div class="calendar-day-label">S</div>
+            <div class="calendar-day-label">M</div>
+            <div class="calendar-day-label">T</div>
+            <div class="calendar-day-label">W</div>
+            <div class="calendar-day-label">T</div>
+            <div class="calendar-day-label">F</div>
+            <div class="calendar-day-label">S</div>
+            
+            <div class="calendar-day empty"></div>
+            <div class="calendar-day empty"></div>
+            <div class="calendar-day empty"></div>
+            <div class="calendar-day empty"></div>
+            <div class="calendar-day empty"></div>
+            <div class="calendar-day">1</div>
+            <div class="calendar-day">2</div>
+            <div class="calendar-day">3</div>
+            <div class="calendar-day">4</div>
+            <div class="calendar-day">5</div>
+            <div class="calendar-day">6</div>
+            <div class="calendar-day">7</div>
+            <div class="calendar-day">8</div>
+            <div class="calendar-day">9</div>
+            <div class="calendar-day">10</div>
+            <div class="calendar-day">11</div>
+            <div class="calendar-day">12</div>
+            <div class="calendar-day">13</div>
+            <div class="calendar-day">14</div>
+            <div class="calendar-day">15</div>
+            <div class="calendar-day">16</div>
+            <div class="calendar-day">17</div>
+            <div class="calendar-day">18</div>
+            <div class="calendar-day">19</div>
+            <div class="calendar-day">20</div>
+            <div class="calendar-day">21</div>
+            <div class="calendar-day">22</div>
+            <div class="calendar-day">23</div>
+            <div class="calendar-day active" onclick="selectDate(this)">24</div>
+            <div class="calendar-day" onclick="selectDate(this)">25</div>
+            <div class="calendar-day" onclick="selectDate(this)">26</div>
+            <div class="calendar-day" onclick="selectDate(this)">27</div>
+            <div class="calendar-day" onclick="selectDate(this)">28</div>
+            <div class="calendar-day" onclick="selectDate(this)">29</div>
+            <div class="calendar-day" onclick="selectDate(this)">30</div>
+            <div class="calendar-day" onclick="selectDate(this)">31</div>
+          </div>
+          
+          <div class="time-slots-label">Available Times</div>
+          <div class="time-slots">
+            <div class="time-slot" onclick="selectTime(this)">09:00 AM</div>
+            <div class="time-slot active" onclick="selectTime(this)">10:30 AM</div>
+            <div class="time-slot" onclick="selectTime(this)">01:00 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">02:30 PM</div>
+            <div class="time-slot" onclick="selectTime(this)">04:00 PM</div>
+          </div>
+          
+          <button class="btn btn-dark btn-full" onclick="confirmMeeting()">Confirm Meeting</button>
+        </div>
+        
+        <div class="calendar-footer">
+          <span class="icon-globe">◎</span>
+          PACIFIC STANDARD TIME (PST) • UTC -8
+        </div>
+        
+        <div style="padding: 1.5rem; text-align: center;">
+          <div class="footer-badges" style="justify-content: center; margin-bottom: 1rem;">
+            <span class="badge"><span class="icon-shield" style="color: var(--primary);">◆</span> SOC 2 Type II</span>
+            <span class="badge"><span class="icon-lock" style="color: var(--primary);">◆</span> ISO 27001</span>
+          </div>
+          <p style="font-size: 0.75rem; color: var(--text-muted);">
+            <span class="icon-info">ℹ</span> All sessions are conducted via secure, encrypted channels. Meeting links are unique to your organization.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">
+            <span class="icon-shield">◆</span>
+          </div>
+          SecureFlow <span>AI</span>
+        </a>
+        <p>Military-grade security meets automated workflows to reduce risk and scale growth. Empowering modern enterprises with AI-driven resilience.</p>
+        <div class="footer-badges">
+          <span class="badge">SOC 2 Type II</span>
+          <span class="badge">ISO 27001</span>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="automation.html">AI Automation</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Expertise</h4>
+        <ul>
+          <li><a href="services.html#security">Penetration Testing</a></li>
+          <li><a href="automation.html">AI Workflows</a></li>
+          <li><a href="services.html#compliance">vCISO Services</a></li>
+          <li><a href="services.html#compliance">Compliance Prep</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Connect</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Stay updated with the latest in AI-Sec.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">in</a>
+          <a href="#" class="social-link">X</a>
+          <a href="#" class="social-link">Git</a>
+          <a href="#" class="social-link">@</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 SecureFlow AI. All rights reserved.</p>
+      <div>
+        <a href="#">Privacy Policy</a> | <a href="#">Security Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', function() {
+      const navbar = document.querySelector('.navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('active');
+      document.body.classList.toggle('menu-open');
+    }
+
+    function toggleMobileDropdown(element) {
+      const dropdown = element.parentElement;
+      dropdown.classList.toggle('open');
+      const chevron = element.querySelector('.icon-chevron');
+      chevron.textContent = dropdown.classList.contains('open') ? '▲' : '▼';
+    }
+
+    function selectBudget(option) {
+      document.querySelectorAll('.budget-option').forEach(o => o.classList.remove('active'));
+      option.classList.add('active');
+    }
+
+    function selectDate(day) {
+      document.querySelectorAll('.calendar-day').forEach(d => {
+        if (!d.classList.contains('empty')) {
+          d.classList.remove('active');
+        }
+      });
+      day.classList.add('active');
+    }
+
+    function selectTime(slot) {
+      document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('active'));
+      slot.classList.add('active');
+    }
+
+    function confirmMeeting() {
+      alert('Meeting confirmed! You will receive a confirmation email shortly.');
+    }
+
+    function handleSubmit(e) {
+      e.preventDefault();
+      alert('Thank you for your submission! We will contact you within 4 business hours.');
+      document.getElementById('contactForm').reset();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureFlow AI - AI-Powered Cybersecurity & Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #006FFF;
+      --accent-purple: #8400FF;
+      --accent-pink: #CB2EFF;
+      --accent-violet: #926EFF;
+      --bg-dark: #0D0D12;
+      --text-primary: #ffffff;
+      --text-secondary: #9ca3af;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== Navigation ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(13, 13, 18, 0.8);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      padding: 1rem 0;
+    }
+
+    .nav-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text-primary);
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, var(--accent-purple), var(--primary));
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: var(--accent-purple);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.625rem 1.25rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.875rem;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-purple), var(--primary));
+      color: white;
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 0 30px rgba(132, 0, 255, 0.5);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* ===== HERO SECTION - EXACT LEMNI STYLE ===== */
+    .hero-lemni {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--bg-dark);
+      padding-top: 80px;
+    }
+
+    /* Background with gradient orbs - EXACT from SVG */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    .gradient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+    }
+
+    .orb-1 {
+      width: 600px;
+      height: 600px;
+      background: rgba(132, 0, 255, 0.5);
+      top: -200px;
+      right: -100px;
+      animation: orb-float 20s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 500px;
+      height: 500px;
+      background: rgba(0, 111, 255, 0.4);
+      bottom: -150px;
+      left: -100px;
+      animation: orb-float 20s ease-in-out infinite reverse;
+    }
+
+    @keyframes orb-float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      50% { transform: translate(30px, -30px) scale(1.1); }
+    }
+
+    /* 3D Perspective Container */
+    .perspective-container {
+      position: absolute;
+      inset: 0;
+      perspective: 2000px;
+      perspective-origin: center center;
+      transform-style: preserve-3d;
+    }
+
+    /* Floating Dashboard Cards - EXACT from SVG design */
+    .floating-card {
+      position: absolute;
+      transform-style: preserve-3d;
+      will-change: transform;
+      border-radius: 20px;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(28, 28, 38, 0.9) 0%, rgba(20, 20, 30, 0.95) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: 
+        0 50px 100px -20px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    }
+
+    /* Dark overlay gradient from SVG */
+    .floating-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        135deg,
+        rgba(13, 13, 18, 0.4) 0%,
+        rgba(13, 13, 18, 0.1) 50%,
+        rgba(13, 13, 18, 0.3) 100%
+      );
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .floating-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.7) contrast(1.05);
+    }
+
+    /* EXACT card positions from SVG - BIGGER and partially off-screen */
+    .card-1 {
+      top: 2%;
+      left: -10%;
+      width: 650px;
+      height: 400px;
+      animation: float-lemni-1 35s ease-in-out infinite;
+    }
+
+    .card-2 {
+      top: 0%;
+      right: -12%;
+      width: 680px;
+      height: 420px;
+      animation: float-lemni-2 40s ease-in-out infinite;
+    }
+
+    .card-3 {
+      bottom: 5%;
+      left: -15%;
+      width: 580px;
+      height: 360px;
+      animation: float-lemni-3 45s ease-in-out infinite;
+    }
+
+    .card-4 {
+      bottom: 2%;
+      right: -10%;
+      width: 620px;
+      height: 380px;
+      animation: float-lemni-4 38s ease-in-out infinite;
+    }
+
+    .card-5 {
+      top: 35%;
+      left: -20%;
+      width: 500px;
+      height: 320px;
+      opacity: 0.35;
+      animation: float-lemni-5 50s ease-in-out infinite;
+    }
+
+    .card-6 {
+      top: 30%;
+      right: -15%;
+      width: 520px;
+      height: 340px;
+      opacity: 0.35;
+      animation: float-lemni-6 48s ease-in-out infinite;
+    }
+
+    /* EXACT animations from SVG - horizontal drift + gentle Y rotation */
+    @keyframes float-lemni-1 {
+      0%, 100% { 
+        transform: translate3d(0, 0, 0) rotateY(-20deg) rotateX(8deg); 
+      }
+      50% { 
+        transform: translate3d(60px, -30px, 50px) rotateY(-12deg) rotateX(5deg); 
+      }
+    }
+
+    @keyframes float-lemni-2 {
+      0%, 100% { 
+        transform: translate3d(0, 0, 0) rotateY(18deg) rotateX(6deg); 
+      }
+      50% { 
+        transform: translate3d(-50px, -40px, 60px) rotateY(25deg) rotateX(3deg); 
+      }
+    }
+
+    @keyframes float-lemni-3 {
+      0%, 100% { 
+        transform: translate3d(0, 0, 0) rotateY(-15deg) rotateX(10deg); 
+      }
+      50% { 
+        transform: translate3d(45px, -50px, 40px) rotateY(-8deg) rotateX(12deg); 
+      }
+    }
+
+    @keyframes float-lemni-4 {
+      0%, 100% { 
+        transform: translate3d(0, 0, 0) rotateY(22deg) rotateX(-5deg); 
+      }
+      50% { 
+        transform: translate3d(-55px, -25px, 55px) rotateY(28deg) rotateX(-2deg); 
+      }
+    }
+
+    @keyframes float-lemni-5 {
+      0%, 100% { 
+        transform: translate3d(0, 0, 0) scale(0.85) rotateY(30deg) rotateX(5deg); 
+      }
+      50% { 
+        transform: translate3d(40px, -35px, 30px) scale(0.85) rotateY(35deg) rotateX(8deg); 
+      }
+    }
+
+    @keyframes float-lemni-6 {
+      0%, 100% { 
+        transform: translate3d(0, 0, 0) scale(0.85) rotateY(-28deg) rotateX(-3deg); 
+      }
+      50% { 
+        transform: translate3d(-45px, -40px, 35px) scale(0.85) rotateY(-32deg) rotateX(-1deg); 
+      }
+    }
+
+    /* Hero Content Center */
+    .hero-content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      max-width: 850px;
+      padding: 0 2rem;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(132, 0, 255, 0.15);
+      border: 1px solid rgba(132, 0, 255, 0.3);
+      color: #a78bfa;
+      padding: 0.5rem 1rem;
+      border-radius: 50px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 2rem;
+      animation: fade-in-up 0.8s ease forwards;
+      animation-delay: 0.2s;
+      opacity: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 1.5rem;
+      color: var(--text-primary);
+      animation: fade-in-up 0.8s ease forwards;
+      animation-delay: 0.4s;
+      opacity: 0;
+    }
+
+    .hero-title span {
+      display: block;
+    }
+
+    .hero-desc {
+      font-size: 1.125rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+      animation: fade-in-up 0.8s ease forwards;
+      animation-delay: 0.6s;
+      opacity: 0;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fade-in-up 0.8s ease forwards;
+      animation-delay: 0.8s;
+      opacity: 0;
+    }
+
+    /* EXACT button style from SVG */
+    .btn-glow {
+      background: linear-gradient(135deg, var(--accent-purple) 0%, var(--primary) 100%);
+      color: white;
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.3s ease;
+      box-shadow: 
+        0 0 40px rgba(132, 0, 255, 0.4),
+        0 0 80px rgba(132, 0, 255, 0.2);
+      position: relative;
+      overflow: hidden;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 
+        0 0 60px rgba(132, 0, 255, 0.6),
+        0 0 100px rgba(132, 0, 255, 0.3);
+    }
+
+    .btn-glow::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s ease;
+    }
+
+    .btn-glow:hover::before {
+      left: 100%;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text-primary);
+      padding: 0.875rem 2rem;
+      border-radius: 50px;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transition: all 0.3s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-outline:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    @keyframes fade-in-up {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ===== FEATURES SECTION ===== */
+    .features {
+      padding: 8rem 0;
+      background: var(--bg-dark);
+      position: relative;
+    }
+
+    .features-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .feature-item {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+      margin-bottom: 6rem;
+    }
+
+    .feature-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .feature-item:nth-child(even) {
+      direction: rtl;
+    }
+
+    .feature-item:nth-child(even) > * {
+      direction: ltr;
+    }
+
+    .feature-content h3 {
+      font-size: 2.25rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .feature-content p {
+      color: var(--text-secondary);
+      font-size: 1.1rem;
+      line-height: 1.7;
+    }
+
+    .feature-visual {
+      perspective: 1000px;
+    }
+
+    .feature-card-img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+      transition: transform 0.5s ease;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .feature-visual:hover .feature-card-img {
+      transform: rotateY(-5deg) rotateX(5deg);
+    }
+
+    /* ===== CTA SECTION ===== */
+    .cta {
+      padding: 8rem 0;
+      background: linear-gradient(180deg, var(--bg-dark) 0%, rgba(132, 0, 255, 0.1) 50%, var(--bg-dark) 100%);
+      text-align: center;
+    }
+
+    .cta-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    .cta h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800;
+      margin-bottom: 1rem;
+    }
+
+    .cta p {
+      color: var(--text-secondary);
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 4rem;
+    }
+
+    .agent-card {
+      background: linear-gradient(135deg, rgba(28, 28, 38, 0.9) 0%, rgba(20, 20, 30, 0.8) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: left;
+      transition: all 0.4s ease;
+    }
+
+    .agent-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(132, 0, 255, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .agent-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      background: rgba(132, 0, 255, 0.1);
+    }
+
+    .agent-card h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .agent-card p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      padding: 4rem 0 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .footer-container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .footer-brand p {
+      color: var(--text-secondary);
+      margin: 1rem 0;
+      max-width: 300px;
+    }
+
+    .footer-badges {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .badge {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-secondary);
+    }
+
+    .footer-column h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .footer-column ul {
+      list-style: none;
+    }
+
+    .footer-column li {
+      margin-bottom: 0.625rem;
+    }
+
+    .footer-column a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 0.9rem;
+      transition: color 0.3s ease;
+    }
+
+    .footer-column a:hover {
+      color: var(--primary);
+    }
+
+    .footer-bottom {
+      max-width: 1400px;
+      margin: 3rem auto 0;
+      padding: 2rem 2rem 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1400px) {
+      .card-1 { width: 550px; height: 340px; left: -8%; }
+      .card-2 { width: 580px; height: 360px; right: -10%; }
+      .card-3 { width: 480px; height: 300px; left: -12%; }
+      .card-4 { width: 520px; height: 320px; right: -8%; }
+      .card-5 { width: 400px; height: 260px; }
+      .card-6 { width: 420px; height: 280px; }
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links, .nav-actions {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .floating-card {
+        display: none;
+      }
+
+      .floating-card.card-1, .floating-card.card-2 {
+        display: block;
+        width: 320px;
+        height: 220px;
+        left: auto;
+        right: auto;
+      }
+      
+      .floating-card.card-1 {
+        top: 10%;
+        left: -8%;
+      }
+      
+      .floating-card.card-2 {
+        top: 8%;
+        right: -8%;
+      }
+
+      .feature-item {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .feature-item:nth-child(even) {
+        direction: ltr;
+      }
+
+      .agent-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.5rem;
+      }
+
+      .agent-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-container {
+        grid-template-columns: 1fr;
+      }
+
+      .footer-bottom {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .floating-card {
+        display: none !important;
+      }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.8s ease;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">S</div>
+        SecureFlow <span>AI</span>
+      </a>
+      
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="automation.html">AI Automation</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      
+      <div class="nav-actions">
+        <a href="roi-calculator.html" class="btn btn-secondary">ROI Calculator</a>
+        <a href="contact.html" class="btn btn-primary">Get Started</a>
+      </div>
+      
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section - EXACT LEMNI STYLE -->
+  <section class="hero-lemni">
+    <div class="hero-bg">
+      <div class="gradient-orb orb-1"></div>
+      <div class="gradient-orb orb-2"></div>
+    </div>
+
+    <!-- 3D Floating Dashboard Images -->
+    <div class="perspective-container">
+      
+      <!-- Card 1: Dashboard Overview -->
+      <div class="floating-card card-1">
+        <img src="assets/images/dashboard-example-final.366fdd39a3a38800.png" alt="Dashboard Overview">
+      </div>
+
+      <!-- Card 2: Dashboard with Sidebar -->
+      <div class="floating-card card-2">
+        <img src="assets/images/original-894a56b6edde5803d276bc077e29f083.png" alt="Analytics Dashboard">
+      </div>
+
+      <!-- Card 3: Credit Card Dashboard -->
+      <div class="floating-card card-3">
+        <img src="assets/images/dashboardcreditcard.png" alt="Credit Card Dashboard">
+      </div>
+
+      <!-- Card 4: Platform Design -->
+      <div class="floating-card card-4">
+        <img src="assets/images/design-card-for-platform-v-1-i65.jpg" alt="Platform Dashboard">
+      </div>
+
+      <!-- Card 5: Red Hat OpenShift (Background) -->
+      <div class="floating-card card-5">
+        <img src="assets/images/original-fe2619846f22dbbd73a2edbce375b385.png" alt="OpenShift Dashboard">
+      </div>
+
+      <!-- Card 6: Krispy Campaign (Background) -->
+      <div class="floating-card card-6">
+        <img src="assets/images/original-936aa948a133ff12a3a302883ed3258d.png" alt="Campaign Dashboard">
+      </div>
+
+    </div>
+
+    <!-- Hero Content Center -->
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span>⚡</span> AI-Powered Security
+      </div>
+      <h1 class="hero-title">
+        <span>AI agents for all your</span>
+        <span>security operations</span>
+      </h1>
+      <p class="hero-desc">
+        With SecureFlow, you can deploy AI security agents in minutes, so every threat is detected and neutralized—no matter how complex your infrastructure grows.
+      </p>
+      <div class="hero-buttons">
+        <a href="contact.html" class="btn-glow">
+          Get Started
+          <span>→</span>
+        </a>
+        <a href="services.html" class="btn-outline">
+          <span>▶</span> Explore Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <div class="features-container">
+      
+      <div class="feature-item reveal">
+        <div class="feature-content">
+          <h3>Provide 24/7 security monitoring—on demand</h3>
+          <p>AI agents never sleep. Monitor your infrastructure around the clock with intelligent threat detection that learns and adapts to new attack vectors in real-time.</p>
+        </div>
+        <div class="feature-visual">
+          <img src="assets/images/original-894a56b6edde5803d276bc077e29f083.png" alt="Threat Monitor" class="feature-card-img">
+        </div>
+      </div>
+
+      <div class="feature-item reveal">
+        <div class="feature-content">
+          <h3>Handle unlimited security events without adding headcount</h3>
+          <p>Scale your security operations infinitely. Our AI agents process millions of events per second, identifying patterns and anomalies that humans would miss.</p>
+        </div>
+        <div class="feature-visual">
+          <img src="assets/images/dashboard-example-final.366fdd39a3a38800.png" alt="Event Processing" class="feature-card-img">
+        </div>
+      </div>
+
+      <div class="feature-item reveal">
+        <div class="feature-content">
+          <h3>Deliver automated incident response in milliseconds</h3>
+          <p>When threats are detected, our AI agents trigger immediate response protocols—containing breaches, isolating compromised systems, and notifying your team instantly.</p>
+        </div>
+        <div class="feature-visual">
+          <img src="assets/images/original-fe2619846f22dbbd73a2edbce375b385.png" alt="Response Timeline" class="feature-card-img">
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta">
+    <div class="cta-container">
+      <h2 class="reveal">Scale security without scaling your team</h2>
+      <p class="reveal">Deploy AI security agents in minutes and protect your enterprise 24/7.</p>
+      <a href="contact.html" class="btn-glow reveal">
+        Get Started Now
+        <span>→</span>
+      </a>
+
+      <div class="agent-grid">
+        <div class="agent-card reveal">
+          <div class="agent-icon">🔍</div>
+          <h4>Threat Hunter</h4>
+          <p>Proactively hunts for advanced persistent threats</p>
+        </div>
+        <div class="agent-card reveal">
+          <div class="agent-icon">🛡</div>
+          <h4>Incident Responder</h4>
+          <p>Automatically contains and mitigates breaches</p>
+        </div>
+        <div class="agent-card reveal">
+          <div class="agent-icon">📋</div>
+          <h4>Compliance Auditor</h4>
+          <p>Continuously monitors for compliance violations</p>
+        </div>
+        <div class="agent-card reveal">
+          <div class="agent-icon">🔐</div>
+          <h4>Access Manager</h4>
+          <p>Intelligently manages access policies</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">S</div>
+          SecureFlow <span>AI</span>
+        </a>
+        <p>Military-grade security meets AI automation. Protecting enterprises with intelligent security agents.</p>
+        <div class="footer-badges">
+          <span class="badge">SOC 2 Type II</span>
+          <span class="badge">ISO 27001</span>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Product</h4>
+        <ul>
+          <li><a href="services.html">Security Agents</a></li>
+          <li><a href="automation.html">Automation</a></li>
+          <li><a href="services.html">Compliance</a></li>
+          <li><a href="roi-calculator.html">ROI Calculator</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Documentation</a></li>
+          <li><a href="contact.html">Support</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html">About</a></li>
+          <li><a href="contact.html">Careers</a></li>
+          <li><a href="contact.html">Privacy</a></li>
+          <li><a href="contact.html">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>© 2024 SecureFlow AI. All rights reserved.</p>
+      <div>
+        <a href="#" style="color: var(--text-secondary); text-decoration: none; margin-right: 1rem;">Twitter</a>
+        <a href="#" style="color: var(--text-secondary); text-decoration: none;">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll reveal animation
+    const reveals = document.querySelectorAll('.reveal');
+    
+    const revealOnScroll = () => {
+      reveals.forEach((element, index) => {
+        const windowHeight = window.innerHeight;
+        const elementTop = element.getBoundingClientRect().top;
+        const elementVisible = 150;
+        
+        if (elementTop < windowHeight - elementVisible) {
+          setTimeout(() => {
+            element.classList.add('active');
+          }, index * 100);
+        }
+      });
+    };
+
+    window.addEventListener('scroll', revealOnScroll);
+    revealOnScroll();
+
+    // Navbar scroll effect
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.style.background = 'rgba(13, 13, 18, 0.95)';
+      } else {
+        navbar.style.background = 'rgba(13, 13, 18, 0.8)';
+      }
+    });
+  </script>
+</body>
+</html>

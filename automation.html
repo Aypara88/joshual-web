@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Automation - Scale Your Operations | SecureFlow AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="animations.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">S</div>
+        SecureFlow <span>AI</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li class="dropdown">
+          <a href="services.html" class="dropdown-toggle">Services <span class="dropdown-arrow">▼</span></a>
+          <div class="dropdown-menu">
+            <a href="services.html" class="dropdown-item">All Services</a>
+            <div class="dropdown-divider"></div>
+            <a href="services.html#cybersecurity" class="dropdown-item">Cybersecurity</a>
+            <a href="services.html#automation" class="dropdown-item">AI Automation</a>
+            <a href="services.html#compliance" class="dropdown-item">Compliance</a>
+          </div>
+        </li>
+        <li><a href="automation.html" class="active">AI Automation</a></li>
+        <li><a href="case-studies.html">Case Studies</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="roi-calculator.html" class="btn btn-secondary">ROI Calculator</a>
+        <a href="contact.html" class="btn btn-primary">Request Consultation</a>
+      </div>
+      <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-menu-close" onclick="toggleMobileMenu()">×</button>
+    <ul class="mobile-nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html" class="mobile-dropdown-toggle" onclick="toggleMobileDropdown(event)">Services <span>▼</span></a>
+        <div class="mobile-dropdown-menu">
+          <a href="services.html">All Services</a>
+          <a href="services.html#cybersecurity">Cybersecurity</a>
+          <a href="services.html#automation">AI Automation</a>
+        </div>
+      </li>
+      <li><a href="automation.html" class="active">AI Automation</a></li>
+      <li><a href="case-studies.html">Case Studies</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <div class="mobile-nav-actions">
+      <a href="roi-calculator.html" class="btn btn-secondary">ROI Calculator</a>
+      <a href="contact.html" class="btn btn-primary">Request Consultation</a>
+    </div>
+  </div>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <div class="section-header">
+      <div class="section-tag">Efficiency Engineering</div>
+      <h2 class="section-title">Scale Your Operations with<br><span style="color: var(--primary); font-style: italic;">Autonomous Intelligence</span></h2>
+      <p class="section-subtitle">We bridge the gap between human expertise and machine speed. Our military-grade AI frameworks audit, build, and deploy custom automation pipelines that reclaim thousands of hours.</p>
+    </div>
+  </section>
+
+  <!-- Pipeline Section -->
+  <section class="pipeline-section">
+    <div class="pipeline-container">
+      <div class="pipeline-header">
+        <h2>The SecureFlow Pipeline</h2>
+        <span class="version-tag">METHODOLOGY 1.0</span>
+      </div>
+      
+      <div class="pipeline-steps">
+        <div class="step">
+          <div class="step-icon">
+            ◆
+          </div>
+          <div class="step-number">01</div>
+          <h3>Audit</h3>
+          <p>Deep-tissue mapping of manual workflows and data silos to identify ROI-rich automation targets.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-icon">
+            ⚙
+          </div>
+          <div class="step-number">02</div>
+          <h3>Build</h3>
+          <p>Engineering custom LLM-agents and middleware using our proprietary secure-node architecture.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-icon">
+            ⚡
+          </div>
+          <div class="step-number">03</div>
+          <h3>Deploy</h3>
+          <p>Phased integration into existing stacks with zero-downtime and military-grade encryption.</p>
+        </div>
+        
+        <div class="step">
+          <div class="step-icon">
+            📈
+          </div>
+          <div class="step-number">04</div>
+          <h3>Scale</h3>
+          <p>Continuous optimization loops and feature expansion as your business intelligence grows.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI Calculator Section -->
+  <section class="calculator-section">
+    <div class="section-header">
+      <h2 class="section-title">AI ROI Calculator</h2>
+      <p class="section-subtitle">Quantify the impact of automation on your bottom line.</p>
+    </div>
+    
+    <div class="calculator-container">
+      <div class="calculator-grid">
+        <div class="calculator-inputs">
+          <h3>Consultation Brief</h3>
+          
+          <div class="input-group">
+            <label>
+              Employee Count
+              <span class="input-value" id="employeeValue">450 Staff</span>
+            </label>
+            <input type="range" class="range-slider" min="10" max="1000" value="450" id="employeeRange" oninput="updateCalculator()">
+          </div>
+          
+          <div class="input-group">
+            <label>Annual Revenue Range</label>
+            <div class="revenue-options">
+              <div class="revenue-option">$5M-20M</div>
+              <div class="revenue-option">$20M-50M</div>
+              <div class="revenue-option active">$50M-100M</div>
+              <div class="revenue-option">$100M+</div>
+            </div>
+          </div>
+          
+          <div class="input-group">
+            <label>Primary Industry</label>
+            <select class="industry-select">
+              <option>Enterprise Software</option>
+              <option>Financial Services</option>
+              <option>Healthcare</option>
+              <option>Manufacturing</option>
+              <option>Retail & E-commerce</option>
+            </select>
+          </div>
+          
+          <div class="input-group">
+            <label class="checkbox-group">
+              <input type="checkbox" checked>
+              <span>
+                <strong>Enable Multi-Agent Workflows</strong><br>
+                <span style="font-size: 0.8rem; color: var(--text-muted);">Increase accuracy with hierarchical AI nodes.</span>
+              </span>
+            </label>
+          </div>
+        </div>
+        
+        <div class="calculator-results">
+          <div class="results-header">
+            📊
+            Projected Annual Impact
+          </div>
+          
+          <div class="results-grid">
+            <div class="result-card">
+              <div class="result-label">Automation Potential</div>
+              <div class="result-value" id="automationPercent">47%</div>
+              <div class="result-sublabel">of routine administrative tasks</div>
+            </div>
+            <div class="result-card">
+              <div class="result-label">Estimated Yearly Savings</div>
+              <div class="result-value small" id="savingsValue">$420,000</div>
+              <div class="result-sublabel">calculated based on 50M-100M revenue</div>
+            </div>
+          </div>
+          
+          <div class="results-breakdown">
+            <div class="breakdown-item">
+              <div class="breakdown-label">Time Reclaimed</div>
+              <div class="breakdown-value" id="timeReclaimed">12,400 hrs</div>
+              <div class="breakdown-sublabel">per year</div>
+            </div>
+            <div class="breakdown-item">
+              <div class="breakdown-label">Output Factor</div>
+              <div class="breakdown-value">3.2x</div>
+              <div class="breakdown-sublabel">growth speed</div>
+            </div>
+          </div>
+          
+          <div class="results-cta">
+            <a href="contact.html" class="btn btn-primary btn-full">Get Full Report</a>
+            <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 0.75rem;">View detailed breakdown</p>
+          </div>
+          
+          <div class="results-note">
+            ℹ
+            "Based on industry standard benchmarks for 450 employees, implementing SecureFlow nodes typically results in a complete ROI within 4.2 months."
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Enterprise Automations -->
+  <section class="automations-section">
+    <div class="automations-header">
+      <div>
+        <h2>Enterprise-Ready Automations</h2>
+        <p style="color: var(--text-secondary);">Ready-to-deploy frameworks for high-impact business units.</p>
+      </div>
+      <a href="case-studies.html" class="btn btn-outline" style="font-size: 0.85rem;">
+        View Case Studies →
+      </a>
+    </div>
+    
+    <div class="automations-grid">
+      <div class="automation-card">
+        <div class="automation-tags">
+          <span class="automation-tag">Incident Mgmt</span>
+          <span class="automation-tag">Triage</span>
+        </div>
+        <h3>Security Operations (SecOps)</h3>
+        <p>Automated threat hunting and incident response triage, reducing manual screening by 82%.</p>
+      </div>
+      
+      <div class="automation-card">
+        <div class="automation-tags">
+          <span class="automation-tag">Audit Ready</span>
+          <span class="automation-tag">Logging</span>
+        </div>
+        <h3>Regulatory Compliance</h3>
+        <p>Continuous evidence collection for SOC2 and ISO27001 with real-time drift detection.</p>
+      </div>
+      
+      <div class="automation-card">
+        <div class="automation-tags">
+          <span class="automation-tag">CI/CD</span>
+          <span class="automation-tag">Shielding</span>
+        </div>
+        <h3>DevOps & Pipeline</h3>
+        <p>Autonomous code review for security vulnerabilities and automated remediation scripts.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-container">
+      <div class="cta-box" style="text-align: center; display: block;">
+        <div class="cta-content" style="margin-bottom: 2rem;">
+          <h2>Ready to reclaim your team's bandwidth?</h2>
+          <p>Book a technical scoping session with our automation architects. We'll identify your first 3 "Quick-Win" automation targets.</p>
+        </div>
+        <div class="hero-buttons" style="justify-content: center; margin-bottom: 1.5rem;">
+          <a href="contact.html" class="btn btn-primary">Request a Scoping Session</a>
+          <a href="services.html" class="btn btn-dark">Explore Services</a>
+        </div>
+        <p style="font-size: 0.75rem; color: var(--text-muted);">Join 40+ enterprises scaling faster with SecureFlow AI.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <div class="logo-icon">S</div>
+          SecureFlow <span>AI</span>
+        </a>
+        <p>Military-grade security meets automated workflows to reduce risk and scale growth. Empowering modern enterprises with AI-driven resilience.</p>
+        <div class="footer-badges">
+          <span class="badge">SOC 2 Type II</span>
+          <span class="badge">ISO 27001</span>
+        </div>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="automation.html">AI Automation</a></li>
+          <li><a href="case-studies.html">Case Studies</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Expertise</h4>
+        <ul>
+          <li><a href="services.html#cybersecurity">Penetration Testing</a></li>
+          <li><a href="services.html#automation">AI Workflows</a></li>
+          <li><a href="services.html#compliance">vCISO Services</a></li>
+          <li><a href="services.html#compliance">Compliance Prep</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-column">
+        <h4>Connect</h4>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Stay updated with the latest in AI-Sec.</p>
+        <div class="social-links">
+          <a href="#">in</a>
+          <a href="#">X</a>
+          <a href="#">Git</a>
+          <a href="#">@</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2024 SecureFlow AI. All rights reserved.</p>
+      <div>
+        <a href="#">Privacy Policy</a> | <a href="#">Security Policy</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMobileMenu() {
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileMenu.classList.toggle('active');
+      document.body.style.overflow = mobileMenu.classList.contains('active') ? 'hidden' : '';
+    }
+    function toggleMobileDropdown(e) {
+      e.preventDefault();
+      const dropdown = e.currentTarget.nextElementSibling;
+      dropdown.classList.toggle('active');
+      const arrow = e.currentTarget.querySelector('span');
+      arrow.textContent = dropdown.classList.contains('active') ? '▲' : '▼';
+    }
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) navbar.classList.add('scrolled');
+      else navbar.classList.remove('scrolled');
+    });
+
+    function updateCalculator() {
+      const employees = document.getElementById('employeeRange').value;
+      document.getElementById('employeeValue').textContent = employees + ' Staff';
+      
+      // Calculate derived values
+      const automationPercent = Math.min(47 + (employees / 100), 65);
+      const savings = Math.round(employees * 933);
+      const timeReclaimed = Math.round(employees * 27.5);
+      
+      document.getElementById('automationPercent').textContent = Math.round(automationPercent) + '%';
+      document.getElementById('savingsValue').textContent = '$' + savings.toLocaleString();
+      document.getElementById('timeReclaimed').textContent = timeReclaimed.toLocaleString() + ' hrs';
+    }
+
+    // Revenue option selection
+    document.querySelectorAll('.revenue-option').forEach(option => {
+      option.addEventListener('click', function() {
+        document.querySelectorAll('.revenue-option').forEach(o => o.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>

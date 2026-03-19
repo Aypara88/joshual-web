@@ -1,0 +1,91 @@
+<svg width="320" height="380" viewBox="0 0 320 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1a1f2e;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#0f1419;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="10" stdDeviation="20" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+  </defs>
+  
+  <!-- Card Background -->
+  <rect width="320" height="380" rx="16" fill="url(#bg)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  
+  <!-- Header -->
+  <rect x="20" y="20" width="24" height="24" rx="6" fill="rgba(59,130,246,0.2)"/>
+  <text x="52" y="35" fill="#60a5fa" font-family="Inter" font-size="14" font-weight="600">✉</text>
+  <text x="80" y="35" fill="#fff" font-family="Inter" font-size="15" font-weight="600">Inbox</text>
+  <text x="80" y="52" fill="#6b7280" font-family="Inter" font-size="11">16 messages</text>
+  
+  <line x1="20" y1="70" x2="300" y2="70" stroke="rgba(255,255,255,0.05)" stroke-width="1"/>
+  
+  <!-- Message 1 -->
+  <circle cx="36" cy="100" r="14" fill="url(#grad1)"/>
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#ec4899"/>
+    </linearGradient>
+  </defs>
+  <text x="36" y="105" fill="#fff" font-family="Inter" font-size="9" font-weight="600" text-anchor="middle">JD</text>
+  <text x="58" y="98" fill="#fff" font-family="Inter" font-size="13" font-weight="500">Jane Doe</text>
+  <text x="58" y="113" fill="#6b7280" font-family="Inter" font-size="11">Request for discount...</text>
+  <rect x="245" y="92" width="45" height="20" rx="10" fill="rgba(139,92,246,0.2)"/>
+  <text x="267" y="106" fill="#a78bfa" font-family="Inter" font-size="10" font-weight="500" text-anchor="middle">New</text>
+  
+  <!-- Message 2 -->
+  <circle cx="36" cy="155" r="14" fill="url(#grad2)"/>
+  <defs>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#3b82f6"/>
+      <stop offset="100%" style="stop-color:#10b981"/>
+    </linearGradient>
+  </defs>
+  <text x="36" y="160" fill="#fff" font-family="Inter" font-size="9" font-weight="600" text-anchor="middle">TA</text>
+  <text x="58" y="153" fill="#fff" font-family="Inter" font-size="13" font-weight="500">Trevor Amro</text>
+  <text x="58" y="168" fill="#6b7280" font-family="Inter" font-size="11">Wants to cancel...</text>
+  <rect x="242" y="147" width="48" height="20" rx="10" fill="rgba(245,158,11,0.2)"/>
+  <text x="266" y="161" fill="#fbbf24" font-family="Inter" font-size="10" font-weight="500" text-anchor="middle">Open</text>
+  
+  <!-- Message 3 -->
+  <circle cx="36" cy="210" r="14" fill="url(#grad3)"/>
+  <defs>
+    <linearGradient id="grad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#ef4444"/>
+    </linearGradient>
+  </defs>
+  <text x="36" y="215" fill="#fff" font-family="Inter" font-size="9" font-weight="600" text-anchor="middle">CB</text>
+  <text x="58" y="208" fill="#fff" font-family="Inter" font-size="13" font-weight="500">Chloé Buis</text>
+  <text x="58" y="223" fill="#6b7280" font-family="Inter" font-size="11">Question about yearly...</text>
+  <rect x="240" y="202" width="50" height="20" rx="10" fill="rgba(16,185,129,0.2)"/>
+  <text x="265" y="216" fill="#34d399" font-family="Inter" font-size="10" font-weight="500" text-anchor="middle">Done</text>
+  
+  <!-- Message 4 -->
+  <circle cx="36" cy="265" r="14" fill="url(#grad4)"/>
+  <defs>
+    <linearGradient id="grad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#10b981"/>
+      <stop offset="100%" style="stop-color:#3b82f6"/>
+    </linearGradient>
+  </defs>
+  <text x="36" y="270" fill="#fff" font-family="Inter" font-size="9" font-weight="600" text-anchor="middle">JM</text>
+  <text x="58" y="263" fill="#fff" font-family="Inter" font-size="13" font-weight="500">Juliet Manho</text>
+  <text x="58" y="278" fill="#6b7280" font-family="Inter" font-size="11">Inquiry for enterprise...</text>
+  <rect x="242" y="257" width="48" height="20" rx="10" fill="rgba(139,92,246,0.2)"/>
+  <text x="266" y="271" fill="#a78bfa" font-family="Inter" font-size="10" font-weight="500" text-anchor="middle">New</text>
+  
+  <!-- Progress bar -->
+  <rect x="20" y="320" width="280" height="4" rx="2" fill="rgba(255,255,255,0.1)"/>
+  <rect x="20" y="320" width="210" height="4" rx="2" fill="url(#prog)"/>
+  <defs>
+    <linearGradient id="prog" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#00d4ff"/>
+      <stop offset="100%" style="stop-color:#8b5cf6"/>
+    </linearGradient>
+  </defs>
+  
+  <text x="20" y="345" fill="#6b7280" font-family="Inter" font-size="11">Processing...</text>
+  <text x="280" y="345" fill="#fff" font-family="Inter" font-size="11" text-anchor="end">75%</text>
+</svg>
